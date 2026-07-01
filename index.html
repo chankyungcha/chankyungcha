@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🍝 파스타 달인 이쉐프</title>
+
+  <meta property="og:title" content="🍝 파스타 달인 이쉐프" />
+  <meta property="og:description" content="오늘도 마누라를 먹여살리기 위한 이쉐프의 레시피 외우기 고군분투기!" />
+  <meta property="og:image" content="./assets/thumbnail.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <div class="logo-row">
+          <div class="chef-icon">🍝</div>
+          <div class="title-box">
+            <h1>파스타 달인 <span>이쉐프</span></h1>
+            <p class="main-copy">쉬었음 청년은 안돼!</p>
+          </div>
+        </div>
+
+        <div class="subTitle">
+          오늘도 마누라를 먹여살리기 위한<br>
+          이쉐프의 레시피 외우기 고군분투기!
+        </div>
+
+        <div class="hero-emojis">🍝 🍳 🧄 🧀 🎸</div>
+
+        <button class="primary" onclick="startGame()">훈련 시작</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <header class="topbar">
+        <div>
+          <h1>파스타 달인 <span>이쉐프</span></h1>
+          <p>재료 + 몬떼까지 맞히면 주문 완료!</p>
+        </div>
+        <div class="score-pill">
+          현재 점수<br>
+          <b id="liveScore">0점</b>
+        </div>
+      </header>
+
+      <section class="quiz-card">
+        <div class="step-row">
+          <span id="stepBadge" class="step-badge">STEP 1 / 2</span>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+
+        <h2 id="menuName">봉골레</h2>
+        <div id="hintBox" class="hint">재료를 모두 선택하세요.</div>
+        <div id="choices" class="choices"></div>
+
+        <button id="submitBtn" class="primary" onclick="submitAnswer()">제출하기</button>
+        <button class="secondary" onclick="newQuestion()">다음 문제 ▶</button>
+      </section>
+
+      <section id="resultBox" class="result-card hidden"></section>
+    </section>
+
+    <div id="modalOverlay" class="modal-overlay hidden">
+      <div class="modal-card" id="modalCard"></div>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
